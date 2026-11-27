@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="row justify-content-center my-5">
+    <div class="col-12 col-lg-9">
+        <section class="card auth-card shadow-sm border-0">
+            <div class="card-body p-4 p-md-5 text-center">
+                <p class="text-uppercase text-muted mb-2">
+                    Portal de Cordillera Automotriz
+                </p>
+
+                <h1 class="display-5 fw-semibold mb-3">
+                    Bienvenido a Cordillera Automotriz
+                </h1>
+
+                <p class="lead">
+                    Un espacio sencillo y seguro para acceder a tu cuenta.
+                </p>
+
+                <p class="text-muted mb-4">
+                    Regístrate o inicia sesión para consultar tu perfil y
+                    mantener actualizados tus datos personales.
+                </p>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <p>
+                        Has iniciado sesión como
+                        <strong>@User.Identity.Name</strong>.
+                    </p>
+
+                    <a asp-area="Identity" asp-page="/Account/Manage/Index"
+                       class="btn btn-dark">
+                        Ir a mi perfil
+                    </a>
+                }
+                else
+                {
+                    <a asp-area="Identity" asp-page="/Account/Login"
+                       class="btn btn-dark me-2">
+                        Iniciar sesión
+                    </a>
+
+                    <a asp-area="Identity" asp-page="/Account/Register"
+                       class="btn btn-outline-dark">
+                        Crear cuenta
+                    </a>
+                }
+            </div>
+        </section>
+    </div>
+</div>

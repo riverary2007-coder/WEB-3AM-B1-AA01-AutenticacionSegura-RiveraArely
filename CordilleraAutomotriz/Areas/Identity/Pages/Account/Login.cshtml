@@ -1,0 +1,99 @@
+@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="row justify-content-center my-4">
+    <div class="col-12 col-md-7 col-lg-5">
+        <section class="card auth-card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h1 class="h3 text-center mb-3">@ViewData["Title"]</h1>
+                <p class="text-center text-muted">Ingresa con tu correo y contraseña.</p>
+
+                <form id="account" method="post">
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger" role="alert"></div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Email" class="form-control"
+                               autocomplete="username" aria-required="true"
+                               placeholder="nombre@ejemplo.com" />
+                        <label asp-for="Input.Email">Correo electrónico</label>
+                        <span asp-validation-for="Input.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Password" class="form-control"
+                               autocomplete="current-password" aria-required="true"
+                               placeholder="Contraseña" />
+                        <label asp-for="Input.Password">Contraseña</label>
+                        <span asp-validation-for="Input.Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" asp-for="Input.RememberMe" />
+                        <label class="form-check-label" asp-for="Input.RememberMe">
+                            Recordarme
+                        </label>
+                    </div>
+
+                    <button id="login-submit" type="submit"
+                            class="w-100 btn btn-lg btn-dark">
+                        Iniciar sesión
+                    </button>
+
+                    <hr />
+
+                    <p class="mb-2">
+                        <a id="forgot-password" asp-page="./ForgotPassword">
+                            ¿Olvidaste tu contraseña?
+                        </a>
+                    </p>
+                    <p class="mb-2">
+                        <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">
+                            Crear una cuenta nueva
+                        </a>
+                    </p>
+                    <p class="mb-0">
+                        <a id="resend-confirmation" asp-page="./ResendEmailConfirmation">
+                            Reenviar correo de confirmación
+                        </a>
+                    </p>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
+
+@if (Model.ExternalLogins?.Count > 0)
+{
+    <div class="row justify-content-center mb-4">
+        <div class="col-12 col-md-7 col-lg-5">
+            <section class="card auth-card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h2 class="h5">O inicia sesión con otro servicio</h2>
+                    <hr />
+
+                    <form id="external-account" asp-page="./ExternalLogin"
+                          asp-route-returnUrl="@Model.ReturnUrl"
+                          method="post" class="form-horizontal">
+                        @foreach (var provider in Model.ExternalLogins!)
+                        {
+                            <button type="submit" class="btn btn-outline-dark"
+                                    name="provider" value="@provider.Name"
+                                    title="Iniciar sesión con @provider.DisplayName">
+                                @provider.DisplayName
+                            </button>
+                        }
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

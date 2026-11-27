@@ -1,0 +1,54 @@
+@page
+@model DeletePersonalDataModel
+
+@{
+    ViewData["Title"] = "Eliminar datos personales";
+    ViewData["ActivePage"] = ManageNavPages.PersonalData;
+}
+
+<div class="row justify-content-center my-4">
+    <div class="col-12 col-md-8 col-lg-6">
+        <section class="card auth-card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+                <div class="alert alert-warning" role="alert">
+                    <strong>
+                        Esta acción eliminará tu cuenta permanentemente.
+                        No se podrá deshacer ni recuperar.
+                    </strong>
+                </div>
+
+                <form id="delete-user" method="post">
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger" role="alert"></div>
+
+                    @if (Model.RequirePassword)
+                    {
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Password" class="form-control"
+                                   autocomplete="current-password"
+                                   aria-required="true"
+                                   placeholder="Contraseña actual" />
+                            <label asp-for="Input.Password">Contraseña actual</label>
+                            <span asp-validation-for="Input.Password"
+                                  class="text-danger"></span>
+                        </div>
+                    }
+
+                    <button class="w-100 btn btn-lg btn-danger" type="submit">
+                        Eliminar mis datos y cerrar mi cuenta
+                    </button>
+                </form>
+
+                <p class="text-center mt-3 mb-0">
+                    <a asp-page="./PersonalData">Cancelar y volver</a>
+                </p>
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,86 @@
+﻿@model IEnumerable<CordilleraAutomotriz.Models.AdminUserViewModel>
+
+@{
+    ViewData["Title"] = "Administrar usuarios";
+}
+
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+@if (TempData["MensajeAdmin"] is string mensaje)
+{
+    <div class="alert alert-secondary">@mensaje</div>
+}
+
+<div class="table-responsive">
+    <table class="table tabla-admin align-middle">
+        <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Administrar</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var usuario in Model)
+            {
+                <tr>
+                    <td>
+                        <strong>@usuario.NombreCompleto</strong><br />
+                        <small>@usuario.Email</small>
+                    </td>
+                    <td>@usuario.Rol</td>
+                    <td>
+                        @(usuario.Deshabilitada ? "Deshabilitada" : "Activa")
+                    </td>
+                    <td>
+                        <div class="d-flex flex-wrap gap-2">
+                            <form asp-action="CambiarRol" method="post"
+                                  class="d-flex gap-2">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@usuario.Id" />
+
+                                <select name="rol" class="form-select form-select-sm">
+                                    @if (usuario.Rol.Contains("Administrador"))
+                                    {
+                                        <option value="Cliente">Cliente</option>
+                                        <option value="Administrador" selected>Administrador</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="Cliente" selected>Cliente</option>
+                                        <option value="Administrador">Administrador</option>
+                                    }
+                                </select>
+
+                                <button type="submit" class="btn btn-sm btn-dark">
+                                    Cambiar rol
+                                </button>
+                            </form>
+
+                            <form asp-action="CambiarEstado" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@usuario.Id" />
+
+                                @if (usuario.Deshabilitada)
+                                {
+                                    <button type="submit" name="habilitar" value="true"
+                                            class="btn btn-sm btn-outline-dark">
+                                        Habilitar
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="submit" name="habilitar" value="false"
+                                            class="btn btn-sm btn-outline-secondary">
+                                        Deshabilitar
+                                    </button>
+                                }
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

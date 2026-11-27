@@ -1,0 +1,56 @@
+@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Mi perfil";
+    ViewData["ActivePage"] = ManageNavPages.Index;
+}
+
+<div class="row justify-content-center my-4">
+    <div class="col-12 col-md-8 col-lg-6">
+        <section class="card auth-card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-3">@ViewData["Title"]</h1>
+                <p class="text-muted">Consulta y actualiza tus datos personales.</p>
+
+                <partial name="_StatusMessage" for="StatusMessage" />
+
+                <form id="profile-form" method="post">
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger" role="alert"></div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Username" class="form-control"
+                               placeholder="Correo electrónico" disabled />
+                        <label asp-for="Username">Correo electrónico</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.NombreCompleto" class="form-control"
+                               placeholder="Nombre completo" />
+                        <label asp-for="Input.NombreCompleto">Nombre completo</label>
+                        <span asp-validation-for="Input.NombreCompleto"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.PhoneNumber" class="form-control"
+                               placeholder="Teléfono" />
+                        <label asp-for="Input.PhoneNumber">Teléfono</label>
+                        <span asp-validation-for="Input.PhoneNumber"
+                              class="text-danger"></span>
+                    </div>
+
+                    <button id="update-profile-button" type="submit"
+                            class="w-100 btn btn-lg btn-dark">
+                        Guardar cambios
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

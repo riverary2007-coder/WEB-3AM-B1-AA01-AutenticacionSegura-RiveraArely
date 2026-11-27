@@ -1,0 +1,57 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using CordilleraAutomotriz.Data
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+
+<ul class="navbar-nav">
+    @if (User.IsInRole("Administrador"))
+    {
+        <li class="nav-item">
+            <a class="nav-link"
+               asp-area=""
+               asp-controller="Admin"
+               asp-action="Index">
+                Usuarios y roles
+            </a>
+        </li>
+    }
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark"
+               asp-area="Identity"
+               asp-page="/Account/Manage/Index"
+               title="Mi perfil">
+                ¡Hola @User.Identity?.Name!
+            </a>
+        </li>
+        <li class="nav-item">
+            <form class="form-inline"
+                  asp-area="Identity"
+                  asp-page="/Account/Logout"
+                  asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button type="submit" class="nav-link btn btn-link text-dark">
+                    Cerrar sesión
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark"
+               asp-area="Identity"
+               asp-page="/Account/Register">
+                Registrarse
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark"
+               asp-area="Identity"
+               asp-page="/Account/Login">
+                Iniciar sesión
+            </a>
+        </li>
+    }
+</ul>

@@ -1,0 +1,118 @@
+@page
+@using Microsoft.AspNetCore.Http.Features
+@model TwoFactorAuthenticationModel
+
+@{
+    ViewData["Title"] = "Autenticación en dos pasos (2FA)";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+    var consentFeature = HttpContext.Features.Get<ITrackingConsentFeature>();
+}
+
+<div class="row justify-content-center my-4">
+    <div class="col-12 col-lg-8">
+        <section class="card auth-card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+                <partial name="_StatusMessage" for="StatusMessage" />
+
+                @if (consentFeature?.CanTrack ?? true)
+                {
+                    @if (Model.Is2faEnabled)
+                    {
+                        @if (Model.RecoveryCodesLeft == 0)
+                        {
+                            <div class="alert alert-danger">
+                                <strong>No te quedan códigos de recuperación.</strong>
+                                <p class="mb-0">
+                                    Genera un nuevo conjunto de códigos antes de iniciar sesión
+                                    con uno de ellos.
+                                    <a asp-page="./GenerateRecoveryCodes">Generar códigos</a>
+                                </p>
+                            </div>
+                        }
+                        else if (Model.RecoveryCodesLeft == 1)
+                        {
+                            <div class="alert alert-danger">
+                                <strong>Te queda un código de recuperación.</strong>
+                                <p class="mb-0">
+                                    <a asp-page="./GenerateRecoveryCodes">
+                                        Generar un nuevo conjunto de códigos
+                                    </a>
+                                </p>
+                            </div>
+                        }
+                        else if (Model.RecoveryCodesLeft <= 3)
+                        {
+                            <div class="alert alert-warning">
+                                <strong>
+                                    Te quedan @Model.RecoveryCodesLeft códigos de recuperación.
+                                </strong>
+                                <p class="mb-0">
+                                    <a asp-page="./GenerateRecoveryCodes">
+                                        Generar un nuevo conjunto de códigos
+                                    </a>
+                                </p>
+                            </div>
+                        }
+
+                        @if (Model.IsMachineRemembered)
+                        {
+                            <form method="post" class="d-inline-block me-2 mb-2">
+                                <button type="submit" class="btn btn-outline-dark">
+                                    Quitar el recuerdo de este navegador
+                                </button>
+                            </form>
+                        }
+
+                        <a asp-page="./Disable2fa" class="btn btn-danger me-2 mb-2">
+                            Desactivar 2FA
+                        </a>
+                        <a asp-page="./GenerateRecoveryCodes"
+                           class="btn btn-dark mb-2">
+                            Renovar códigos de recuperación
+                        </a>
+                    }
+
+                    <hr />
+                    <h2 class="h5">Aplicación de autenticación</h2>
+
+                    @if (!Model.HasAuthenticator)
+                    {
+                        <a id="enable-authenticator"
+                           asp-page="./EnableAuthenticator"
+                           class="btn btn-dark">
+                            Agregar aplicación de autenticación
+                        </a>
+                    }
+                    else
+                    {
+                        <a id="enable-authenticator"
+                           asp-page="./EnableAuthenticator"
+                           class="btn btn-dark me-2 mb-2">
+                            Configurar aplicación de autenticación
+                        </a>
+                        <a id="reset-authenticator"
+                           asp-page="./ResetAuthenticator"
+                           class="btn btn-outline-dark mb-2">
+                            Restablecer aplicación de autenticación
+                        </a>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-danger">
+                        <strong>No se aceptó la política de privacidad y cookies.</strong>
+                        <p class="mb-0">
+                            Debes aceptar la política antes de activar la autenticación en dos pasos.
+                        </p>
+                    </div>
+                }
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
